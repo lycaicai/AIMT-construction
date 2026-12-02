@@ -1,0 +1,86 @@
+{
+  "split_videos": {
+    "RANDOM_SEED": 42,
+    "TRAIN_RATIO": 0.7,
+    "VAL_RATIO": 0.1,
+    "TEST_RATIO": 0.2
+  },
+  "extract_frames": {
+    "SAMPLE_INTERVAL": 0.2
+  },
+  "deduplicate": {
+    "GLOBAL_SSIM_THRESHOLD": 0.95,
+    "PHASH_THRESHOLD": 8,
+    "BBOX_IOU_THRESHOLD": 0.7,
+    "OBJECT_SSIM_THRESHOLD": 0.9,
+    "ROI_SIZE": 32
+  },
+  "generate_pseudo_ir": {
+    "SEED": 42,
+    "EXPECTED_COUNTS": {
+      "train": 6300,
+      "val": 900,
+      "test": 1800
+    },
+    "BACKGROUND_BASE": 8.0,
+    "BACKGROUND_WEIGHT": 0.38,
+    "BACKGROUND_GAMMA": 1.05,
+    "BACKGROUND_SIGMA": 1.2,
+    "BACKGROUND_NOISE_STD": 2.0,
+    "BACKGROUND_NOISE_GRID": 12,
+    "SENSOR_NOISE_STD": 0.5,
+    "SMALL_OBJECT_AREA": 1024,
+    "CONTEXT_RATIO": 0.35,
+    "MIN_COLOR_DISTANCE": 3.0,
+    "BACKGROUND_TOLERANCE": 1.5,
+    "FOREGROUND_MIN": 145.0,
+    "FOREGROUND_MAX": 238.0,
+    "FOREGROUND_GAMMA": 0.85,
+    "SMALL_ALPHA_GAMMA": 0.65,
+    "SMALL_ALPHA_SIGMA": 0.45,
+    "LARGE_ALPHA_SIGMA": 0.8,
+    "FOREGROUND_OPACITY": 0.98,
+    "GRABCUT_ITERATIONS": 3,
+    "MIN_FOREGROUND_PIXELS": 2,
+    "FINAL_BLUR_SIGMA": 0.25
+  },
+  "paste_uav": {
+    "SEED": 42,
+    "VARIATIONS_PER_BACKGROUND": 3,
+    "MAX_DRONES_PER_IMAGE": 2,
+    "EXPECTED_COUNTS": {
+      "train": 6300,
+      "val": 900,
+      "test": 1800
+    },
+    "SCALE_RANGE": [
+      0.015,
+      0.08
+    ],
+    "ROTATION_RANGE": [
+      -15,
+      15
+    ],
+    "PLACEMENT_ATTEMPTS": 20,
+    "MAX_IOU_BETWEEN_INSERTED": 0.02,
+    "SELECTION_TARGET_COUNTS": {
+      "train": {
+        "original": 3780,
+        "composite_background": 840
+      },
+      "val": {
+        "original": 540,
+        "composite_background": 120
+      },
+      "test": {
+        "original": 1080,
+        "composite_background": 240
+      }
+    },
+    "BACKGROUND_CATEGORIES": [
+      "airplane",
+      "bird",
+      "helicopter"
+    ]
+  }
+}
