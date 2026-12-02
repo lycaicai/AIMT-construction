@@ -1,0 +1,8 @@
+/working_data/
+/source_data/Video_V/*
+!/source_data/Video_V/.gitkeep
+/source_data/uav_cutouts/*
+!/source_data/uav_cutouts/.gitkeep
+__pycache__/
+*.pyc
+.venv/
