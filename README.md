@@ -1,6 +1,6 @@
 # AIMT dataset construction
 
-This repository provides the scripts and configuration used to construct paired RGB and pseudo-infrared images for four aerial-object classes: **0 airplane, 1 bird, 2 UAV, 3 helicopter**. The RGB images come from annotated visible-light videos. Multi-target scenes are created by pasting transparent UAV PNGs onto frames containing other annotated object classes. Pseudo-infrared images are generated from the corresponding RGB images; they are not camera-captured infrared images.
+This repository provides the scripts and configuration used to construct paired RGB and pseudo-infrared images for four aerial-object classes: **0 airplane, 1 bird, 2 UAV, 3 helicopter**. The RGB images come from annotated visible-light videos. Multi-target scenes are created by pasting transparent UAV PNGs onto frames containing other annotated object classes. 
 
 ## Files and workflow
 
@@ -42,7 +42,7 @@ python scripts/split_videos.py --config configs/aimt_9000_plan.json
 python scripts/extract_frames.py --raw-dir source_data/Video_V --origin 1 --extract --config configs/aimt_9000_plan.json
 python scripts/deduplicate.py --apply --config configs/aimt_9000_plan.json
 python scripts/paste_uav.py --foreground-dir source_data/uav_cutouts --config configs/aimt_9000_plan.json
-python scripts/generate_pseudo_ir.py --apply --mode guided --allow-annotation-guided-eval --config configs/aimt_9000_plan.json
+python scripts/generate_pseudo_ir.py --apply --mode seg --config configs/aimt_9000_plan.json
 ```
 
 Check the annotation coordinate origin before using `--origin 1`. Outputs are written to `working_data/`. Run the pipeline in a fresh working directory.
