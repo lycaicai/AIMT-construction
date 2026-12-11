@@ -1,0 +1,12 @@
+# AIMT dataset configuration
+# Replace placeholder paths with existing local split lists.
+train: /path/to/AIMT/fold01_write.txt
+test: /path/to/AIMT/fold01test_write.txt
+val: /path/to/AIMT/fold01val_write.txt
+
+# number of classes
+nc: 4
+
+# class names
+names: ['AIRPLANE', 'BIRD', 'DRONE','HELICOPTER']
+
